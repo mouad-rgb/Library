@@ -61,12 +61,12 @@ public class LibraryController {
 		        }
 		        
 		        int id = (int) showView.getTable().getValueAt(row, 0);
-		        dao.deleteBook(id);
 		        int answer = JOptionPane.showConfirmDialog(showView, "Delete this book?",
-		                "Confirm", JOptionPane.YES_NO_OPTION);
+				"Confirm", JOptionPane.YES_NO_OPTION);
 		        if (answer != JOptionPane.YES_OPTION) {
-		            return;
+					return;
 		        }
+				dao.deleteBook(id);
 				showView.showBooks(dao.readBooks());
 
 		    }
@@ -85,7 +85,7 @@ public class LibraryController {
 		        int id = Integer.parseInt(showView.getTable().getValueAt(row, 0).toString());
 		        String title = showView.getTable().getValueAt(row, 1).toString();
 		        String autor = showView.getTable().getValueAt(row, 2).toString();
-		        int yearPub = Integer.parseInt(showView.getTable().getValueAt(row, 0).toString());
+				int yearPub = Integer.parseInt(showView.getTable().getValueAt(row, 3).toString());
 		        Book book = new Book(id, title, autor, yearPub);
 		        dao.updateBook(book);
 				showView.showBooks(dao.readBooks());
